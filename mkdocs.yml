@@ -1,4 +1,7 @@
 site_name: Python Study
+site_description: A structured, hands-on Python learning repository for experienced developers.
+site_author: fvthakor.in
+copyright: 'Built by <a href="https://fvthakor.in" target="_blank">fvthakor.in</a> · <a href="https://dialynx.com" target="_blank">dialynx.com</a>'
 theme:
   name: material
   palette:
@@ -6,4 +9,5 @@ theme:
     primary: indigo
 
 nav:
-  - Home: 01-environment-and-tooling.md
+  - Home: index.md
+  - "01. Environment & Tooling": 01-environment-and-tooling.md
