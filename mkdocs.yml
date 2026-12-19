@@ -1,0 +1,9 @@
+site_name: Python Study
+theme:
+  name: material
+  palette:
+    scheme: slate
+    primary: indigo
+
+nav:
+  - Home: 01-environment-and-tooling.md
