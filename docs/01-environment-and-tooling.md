@@ -6,29 +6,48 @@
 - **`pytest`** — Standard testing framework.
 - **VS Code** — Editor with Python, Pylance, and Ruff extensions.
 
-## Setup Steps
+---
 
-### 1. Install `uv` & Python
+## Step 1: Install `uv`
+Open PowerShell and run:
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+Restart your terminal, then verify:
+```powershell
+uv --version
+```
+
+---
+
+## Step 2: Install Python via `uv`
+```powershell
 uv python install 3.12
 ```
 
-### 2. Initialize Project
+---
+
+## Step 3: Create Your First Project
 ```powershell
 mkdir my-python-app
 cd my-python-app
 uv init
 ```
+This creates:
+- `pyproject.toml` — defines dependencies & project config
+- `.python-version` — pins the Python version
+- `main.py` — entry point
 
-### 3. Manage Dependencies
+---
+
+## Step 4: Add Dependencies & Virtual Environment
 ```powershell
 uv add httpx
 uv add --dev ruff pytest
 ```
-This creates `.venv/` and `uv.lock`.
+`uv` automatically creates `.venv/` and `uv.lock`.
 
-### 4. Run Scripts Inside `.venv`
+### Run Scripts Inside `.venv`
 - **Recommended (no activation needed):**
   ```powershell
   uv run python main.py
@@ -39,10 +58,46 @@ This creates `.venv/` and `uv.lock`.
   python main.py
   deactivate
   ```
+  *(If PowerShell blocks `Activate.ps1`, run once: `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`)*
 
-### 5. Lint, Format & Test
+---
+
+## Step 5: Lint & Format (`ruff`)
 ```powershell
 uv run ruff check .
 uv run ruff format .
+```
+
+---
+
+## Step 6: Set Up VS Code
+1. Install the **Python** and **Ruff** extensions.
+2. Open Command Palette (`Ctrl+Shift+P`) → **Python: Select Interpreter** → choose `.venv\Scripts\python.exe` inside `my-python-app`.
+3. Open User Settings JSON (`Ctrl+Shift+P` → **Preferences: Open User Settings (JSON)**) and add:
+   ```json
+   "[python]": {
+     "editor.defaultFormatter": "charliermarsh.ruff",
+     "editor.formatOnSave": true,
+     "editor.codeActionsOnSave": {
+       "source.fixAll": "explicit",
+       "source.organizeImports": "explicit"
+     }
+   }
+   ```
+
+---
+
+## Step 7: Run Your First Test (`pytest`)
+Create `test_sample.py`:
+```python
+def add(a: int, b: int) -> int:
+    return a + b
+
+
+def test_add() -> None:
+    assert add(2, 3) == 5
+```
+Run it:
+```powershell
 uv run pytest
 ```
